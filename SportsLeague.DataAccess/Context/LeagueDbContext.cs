@@ -1,77 +1,252 @@
 ﻿using Microsoft.EntityFrameworkCore;
+
 using SportsLeague.Domain.Entities;
 
-namespace SportsLeague.DataAccess.Context
+
+namespace SportsLeague.DataAccess.Context;
+
+
+
+public class LeagueDbContext : DbContext
+
 {
-    public abstract class AuditBase
+    public DbSet<Referee> Referees => Set<Referee>(); // NUEVO
+
+    public DbSet<Tournament> Tournaments => Set<Tournament>(); // NUEVO
+
+    public DbSet<TournamentTeam> TournamentTeams => Set<TournamentTeam>(); // NUEVO
+
+    public LeagueDbContext(DbContextOptions<LeagueDbContext> options)
+
+    : base(options)
 
     {
-        public class LeagueDbContext : DbContext
+
+    }
+
+
+    public DbSet<Team> Teams => Set<Team>();
+
+    public DbSet<Player> Players => Set<Player>();
+
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+
+    {
+
+        base.OnModelCreating(modelBuilder);
+
+
+        // ── Team Configuration ──
+
+        modelBuilder.Entity<Team>(entity =>
 
         {
 
-            public LeagueDbContext(DbContextOptions<LeagueDbContext> options)
+            entity.HasKey(t => t.Id);
 
-            : base(options)
+            entity.Property(t => t.Name)
+
+            .IsRequired()
+
+            .HasMaxLength(100);
+
+            entity.Property(t => t.City)
+
+            .IsRequired()
+
+            .HasMaxLength(100);
+
+            entity.Property(t => t.Stadium)
+
+            .HasMaxLength(150);
+
+            entity.Property(t => t.LogoUrl)
+
+            .HasMaxLength(500);
+
+            entity.Property(t => t.CreatedAt)
+
+            .IsRequired();
+
+            entity.Property(t => t.UpdatedAt)
+
+            .IsRequired(false);
+
+            entity.HasIndex(t => t.Name)
+
+            .IsUnique();
+
+        });
+
+
+        // ── Player Configuration ──
+
+        modelBuilder.Entity<Player>(entity =>
+
+        {
+
+            entity.HasKey(p => p.Id);
+
+            entity.Property(p => p.FirstName)
+
+            .IsRequired()
+
+            .HasMaxLength(80);
+
+            entity.Property(p => p.LastName)
+
+            .IsRequired()
+
+            .HasMaxLength(80);
+
+            entity.Property(p => p.BirthDate)
+
+            .IsRequired();
+
+            entity.Property(p => p.Number)
+
+            .IsRequired();
+
+            entity.Property(p => p.Position)
+
+            .IsRequired();
+
+            entity.Property(p => p.CreatedAt)
+
+            .IsRequired();
+
+            entity.Property(p => p.UpdatedAt)
+
+            .IsRequired(false);
+
+
+            // Relación 1:N con Team
+
+            entity.HasOne(p => p.Team)
+
+            .WithMany(t => t.Players)
+
+            .HasForeignKey(p => p.TeamId)
+
+            .OnDelete(DeleteBehavior.Cascade);
+
+
+            // Índice único compuesto: número de camiseta único por equipo
+
+            entity.HasIndex(p => new { p.TeamId, p.Number })
+
+            .IsUnique();
+
+
+            // ── Referee Configuration ──
+
+            modelBuilder.Entity<Referee>(entity =>
 
             {
 
-            }
+                entity.HasKey(r => r.Id);
+
+                entity.Property(r => r.FirstName)
+
+                .IsRequired()
+
+                .HasMaxLength(80);
+
+                entity.Property(r => r.LastName)
+
+                .IsRequired()
+
+                .HasMaxLength(80);
+
+                entity.Property(r => r.Nationality)
+
+                .IsRequired()
+
+                .HasMaxLength(80);
+
+                entity.Property(r => r.CreatedAt)
+
+                .IsRequired();
+
+                entity.Property(r => r.UpdatedAt)
+
+                .IsRequired(false);
 
 
-            public DbSet<Team> Teams => Set<Team>();
 
 
-            protected override void OnModelCreating(ModelBuilder modelBuilder)
-
-            {
-
-                base.OnModelCreating(modelBuilder);
+            });
 
 
-                modelBuilder.Entity<Team>(entity =>
 
-                {
 
-                    entity.HasKey(t => t.Id);
 
-                    entity.Property(t => t.Name)
 
-                    .IsRequired()
+        });
 
-                    .HasMaxLength(100);
 
-                    entity.Property(t => t.City)
+        // ── TournamentTeam Configuration ──
 
-                    .IsRequired()
+        modelBuilder.Entity<TournamentTeam>(entity =>
 
-                    .HasMaxLength(100);
+        {
 
-                    entity.Property(t => t.Stadium)
+            entity.HasKey(tt => tt.Id);
 
-                    .HasMaxLength(150);
+            entity.Property(tt => tt.RegisteredAt)
 
-                    entity.Property(t => t.LogoUrl)
+            .IsRequired();
 
-                    .HasMaxLength(500);
+            entity.Property(tt => tt.CreatedAt)
 
-                    entity.Property(t => t.CreatedAt)
+            .IsRequired();
 
-                    .IsRequired();
+            entity.Property(tt => tt.UpdatedAt)
 
-                    entity.Property(t => t.UpdatedAt)
+            .IsRequired(false);
 
-                    .IsRequired(false);
 
-                    entity.HasIndex(t => t.Name)
+            // Relación con Tournament
 
-                    .IsUnique();
+            entity.HasOne(tt => tt.Tournament)
 
-                });
+            .WithMany(t => t.TournamentTeams)
 
-            }
+            .HasForeignKey(tt => tt.TournamentId)
 
-        }
+            .OnDelete(DeleteBehavior.Cascade);
+
+
+            // Relación con Team
+
+            entity.HasOne(tt => tt.Team)
+
+            .WithMany(t => t.TournamentTeams)
+
+            .HasForeignKey(tt => tt.TeamId)
+
+            .OnDelete(DeleteBehavior.Cascade);
+
+
+            // Índice único compuesto: un equipo solo una vez por torneo
+
+            entity.HasIndex(tt => new { tt.TournamentId, tt.TeamId })
+
+            .IsUnique();
+
+
+
+
+
+            // ── TournamentTeam Configuration ──
+
+
+
+
+        });
+
 
     }
+
 }

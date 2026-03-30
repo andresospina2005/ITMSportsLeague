@@ -5,7 +5,6 @@ using SportsLeague.DataAccess.Context;
 using SportsLeague.Domain.Entities;
 
 using SportsLeague.Domain.Interfaces.Repositories;
-using static SportsLeague.DataAccess.Context.AuditBase;
 
 
 namespace SportsLeague.DataAccess.Repositories;
@@ -36,10 +35,11 @@ public class GenericRepository<T> : IGenericRepository<T> where T : AuditBase
     {
 
         return await _dbSet.ToListAsync();
+    }
 
 
 
-public async Task<T?> GetByIdAsync(int id)
+    public async Task<T?> GetByIdAsync(int id)
 
     {
 

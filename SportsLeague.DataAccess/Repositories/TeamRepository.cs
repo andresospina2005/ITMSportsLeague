@@ -5,7 +5,6 @@ using SportsLeague.DataAccess.Context;
 using SportsLeague.Domain.Entities;
 
 using SportsLeague.Domain.Interfaces.Repositories;
-using static SportsLeague.DataAccess.Context.AuditBase;
 
 
 namespace SportsLeague.DataAccess.Repositories;
