@@ -37,6 +37,8 @@ builder.Services.AddScoped<IRefereeRepository, RefereeRepository>(); // NUEVO
 builder.Services.AddScoped<ITournamentRepository, TournamentRepository>(); // NUEVO
 
 builder.Services.AddScoped<ITournamentTeamRepository, TournamentTeamRepository>(); // NUEVO
+builder.Services.AddScoped<ISponsorRepository, SponsorRepository>(); // NUEVO
+builder.Services.AddScoped<ITournamentSponsorRepository, TournamentSponsorRepository>(); // NUEVO
 
 
 // ── Services ──
@@ -48,6 +50,7 @@ builder.Services.AddScoped<IPlayerService, PlayerService>(); // NUEVO
 builder.Services.AddScoped<IRefereeService, RefereeService>(); // NUEVO
 
 builder.Services.AddScoped<ITournamentService, TournamentService>();
+builder.Services.AddScoped<ISponsorService, SponsorService>(); // NUEVO
 
 
 // ── AutoMapper ──
@@ -67,10 +70,30 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 
+// ── CORS ──
+
+builder.Services.AddCors(options =>
+
+{
+
+    options.AddPolicy("AllowAll",
+
+    builder => builder.AllowAnyOrigin()
+
+    .AllowAnyMethod()
+
+    .AllowAnyHeader());
+
+});
+
+
 var app = builder.Build();
 
 
 // ── Middleware Pipeline ──
+
+app.UseCors("AllowAll");
+
 
 if (app.Environment.IsDevelopment())
 
