@@ -40,6 +40,12 @@ builder.Services.AddScoped<ITournamentTeamRepository, TournamentTeamRepository>(
 builder.Services.AddScoped<ISponsorRepository, SponsorRepository>(); // NUEVO
 builder.Services.AddScoped<ITournamentSponsorRepository, TournamentSponsorRepository>(); // NUEVO
 
+builder.Services.AddScoped<IMatchRepository, MatchRepository>();
+builder.Services.AddScoped<IMatchResultRepository, MatchResultRepository>();
+builder.Services.AddScoped<IGoalRepository, GoalRepository>();
+builder.Services.AddScoped<ICardRepository, CardRepository>();
+builder.Services.AddScoped<IMatchLineupRepository, MatchLineupRepository>();
+
 
 // ── Services ──
 
@@ -51,6 +57,11 @@ builder.Services.AddScoped<IRefereeService, RefereeService>(); // NUEVO
 
 builder.Services.AddScoped<ITournamentService, TournamentService>();
 builder.Services.AddScoped<ISponsorService, SponsorService>(); // NUEVO
+
+builder.Services.AddScoped<IMatchService, MatchService>();
+builder.Services.AddScoped<IMatchEventService, MatchEventService>();
+builder.Services.AddScoped<IMatchLineupService, MatchLineupService>();
+builder.Services.AddScoped<SportsLeague.Domain.Helpers.MatchValidationHelper>();
 
 
 // ── AutoMapper ──
@@ -138,11 +149,15 @@ builder.Services.AddScoped<IGoalRepository, GoalRepository>();
 
 builder.Services.AddScoped<ICardRepository, CardRepository>();
 
+builder.Services.AddScoped<IMatchLineupRepository, MatchLineupRepository>();
+
 
 
 // ── Services (agregar) ── 
 
 builder.Services.AddScoped<IMatchEventService, MatchEventService>();
+
+builder.Services.AddScoped<IMatchLineupService, MatchLineupService>();
 
 builder.Services.AddScoped<SportsLeague.Domain.Helpers.MatchValidationHelper>();
 

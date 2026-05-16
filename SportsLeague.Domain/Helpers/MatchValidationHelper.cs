@@ -1,4 +1,4 @@
-﻿using SportsLeague.Domain.Entities;
+using SportsLeague.Domain.Entities;
 
 using SportsLeague.Domain.Enums;
 
@@ -40,14 +40,7 @@ public class MatchValidationHelper
 
     {
 
-        var match = await _matchRepository.GetByIdAsync(matchId);
-
-        if (match == null)
-
-            throw new KeyNotFoundException(
-
-                $"No se encontró el partido con ID {matchId}");
-
+        var match = await ValidateMatchExistsAsync(matchId);
 
 
         if (match.Status != MatchStatus.InProgress &&
@@ -59,6 +52,23 @@ public class MatchValidationHelper
                 "Solo se pueden registrar eventos en partidos InProgress o Finished");
 
 
+
+        return match;
+
+    }
+
+
+    public async Task<Match> ValidateMatchExistsAsync(int matchId)
+
+    {
+
+        var match = await _matchRepository.GetByIdAsync(matchId);
+
+        if (match == null)
+
+            throw new KeyNotFoundException(
+
+                $"No se encontró el partido con ID {matchId}");
 
         return match;
 

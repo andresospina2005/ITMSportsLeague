@@ -1,4 +1,4 @@
-﻿using SportsLeague.Domain.Enums;
+using SportsLeague.Domain.Enums;
 
 
 namespace SportsLeague.Domain.Entities;
@@ -38,4 +38,5 @@ public class Player : AuditBase
 
     public ICollection<Card> Cards { get; set; } = new List<Card>();
 
+    public ICollection<MatchLineup> MatchLineups { get; set; } = new List<MatchLineup>();
 }
