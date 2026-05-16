@@ -127,3 +127,28 @@ builder.Services.AddScoped<IMatchRepository, MatchRepository>();
 // ── Services (agregar) ── 
 
 builder.Services.AddScoped<IMatchService, MatchService>();
+
+
+
+// ── Repositories (agregar) ── 
+
+builder.Services.AddScoped<IMatchResultRepository, MatchResultRepository>();
+
+builder.Services.AddScoped<IGoalRepository, GoalRepository>();
+
+builder.Services.AddScoped<ICardRepository, CardRepository>();
+
+
+
+// ── Services (agregar) ── 
+
+builder.Services.AddScoped<IMatchEventService, MatchEventService>();
+
+builder.Services.AddScoped<SportsLeague.Domain.Helpers.MatchValidationHelper>();
+
+
+
+// ── Services (agregar) ── 
+
+builder.Services.AddScoped<IStandingsService, StandingsService>();
+
